@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>Dokumentasi Lembaga</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dept-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .dept-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-upload-area {
+            border: 3px dashed #e5e7eb;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .file-upload-area:hover {
+            border-color: #667eea;
+            background: #f3f4f6;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+
+        .file-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .file-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .file-list {
+            margin-top: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .file-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .file-item-name {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .file-item-size {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .remove-file {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.3s ease;
+        }
+
+        .remove-file:hover {
+            background: #dc2626;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message {
+            background: #ef4444;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Sistem Dokumentasi Lembaga</h1>
+            <p>Kelola dan simpan dokumentasi departemen Anda</p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            ✓ Dokumen berhasil disimpan!
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            ✗ Terjadi kesalahan. Silakan coba lagi.
+        </div>
+
+        <!-- Halaman Pilih Departemen -->
+        <div id="departmentPage" class="card">
+            <h2 style="margin-bottom: 20px; color: #333;">Pilih Departemen</h2>
+            <div class="department-grid">
+                <button class="dept-card" onclick="selectDepartment('Pendidikan')">
+                    <div class="icon">📚</div>
+                    <div>Pendidikan</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Kesehatan')">
+                    <div class="icon">🏥</div>
+                    <div>Kesehatan</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Keuangan')">
+                    <div class="icon">💰</div>
+                    <div>Keuangan</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('SDM')">
+                    <div class="icon">👥</div>
+                    <div>SDM</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('IT')">
+                    <div class="icon">💻</div>
+                    <div>IT</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Marketing')">
+                    <div class="icon">📢</div>
+                    <div>Marketing</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Operasional')">
+                    <div class="icon">⚙️</div>
+                    <div>Operasional</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Hukum')">
+                    <div class="icon">⚖️</div>
+                    <div>Hukum</div>
+                </button>
+                <button class="dept-card" onclick="selectDepartment('Umum')">
+                    <div class="icon">📁</div>
+                    <div>Umum</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Halaman Form Dokumen -->
+        <div id="documentPage" class="hidden">
+            <a href="#" class="back-btn" onclick="backToDepartments()">
+                ← Kembali
+            </a>
+
+            <div class="card">
+                <h2 id="departmentTitle" style="margin-bottom: 25px; color: #333;"></h2>
+
+                <form id="documentForm">
+                    <div class="form-group">
+                        <label for="title">Judul/Keterangan *</label>
+                        <input type="text" id="title" required placeholder="Masukkan judul atau keterangan dokumen">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Berita/Deskripsi *</label>
+                        <textarea id="description" required placeholder="Tuliskan berita atau deskripsi lengkap"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Tanggal *</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload File (Dokumen, Foto, Video)</label>
+                        <div class="file-upload-area" id="fileUploadArea" onclick="document.getElementById('fileInput').click()">
+                            <input type="file" id="fileInput" multiple accept="*/*" onchange="handleFiles(this.files)">
+                            <div class="file-icon">📎</div>
+                            <p style="color: #666; margin-bottom: 5px;">Klik atau drag & drop file di sini</p>
+                            <p style="color: #999; font-size: 0.85rem;">Dokumen, foto, video - Semua format didukung</p>
+                        </div>
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p style="color: #666;">Menyimpan dokumen...</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Simpan Dokumen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDepartment = '';
+        let selectedFiles = [];
+
+        // Set tanggal hari ini sebagai default
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+        });
+
+        function selectDepartment(dept) {
+            currentDepartment = dept;
+            document.getElementById('departmentPage').classList.add('hidden');
+            document.getElementById('documentPage').classList.remove('hidden');
+            document.getElementById('departmentTitle').textContent = `Departemen ${dept}`;
+        }
+
+        function backToDepartments() {
+            document.getElementById('documentPage').classList.add('hidden');
+            document.getElementById('departmentPage').classList.remove('hidden');
+            resetForm();
+            return false;
+        }
+
+        // Drag and drop
+        const uploadArea = document.getElementById('fileUploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        function handleFiles(files) {
+            selectedFiles = [...selectedFiles, ...Array.from(files)];
+            displayFiles();
+        }
+
+        function displayFiles() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                
+                const fileSize = (file.size / 1024).toFixed(2);
+                const unit = fileSize > 1024 ? 'MB' : 'KB';
+                const displaySize = fileSize > 1024 ? (fileSize / 1024).toFixed(2) : fileSize;
+
+                fileItem.innerHTML = `
+                    <div class="file-item-info">
+                        <div>
+                            <div class="file-item-name">${file.name}</div>
+                            <div class="file-item-size">${displaySize} ${unit}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="remove-file" onclick="removeFile(${index})">Hapus</button>
+                `;
+                
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            displayFiles();
+        }
+
+        function resetForm() {
+            document.getElementById('documentForm').reset();
+            selectedFiles = [];
+            displayFiles();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+        }
+
+        document.getElementById('documentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+            const date = document.getElementById('date').value;
+
+            // Simulasi penyimpanan (dalam implementasi nyata, ini akan mengirim ke Google Drive API)
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('submitBtn').disabled = true;
+
+            // Simulasi delay upload
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Simpan data ke localStorage untuk simulasi
+            const documentData = {
+                department: currentDepartment,
+                title: title,
+                description: description,
+                date: date,
+                files: selectedFiles.map(f => ({ name: f.name, size: f.size, type: f.type })),
+                timestamp: new Date().toISOString()
+            };
+
+            // Ambil data yang sudah ada
+            let savedDocuments = JSON.parse(localStorage.getItem('documents') || '[]');
+            savedDocuments.push(documentData);
+            localStorage.setItem('documents', JSON.stringify(savedDocuments));
+
+            document.getElementById('loading').classList.remove('show');
+            document.getElementById('submitBtn').disabled = false;
+
+            // Tampilkan pesan sukses
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+
+            // Reset form
+            resetForm();
+
+            console.log('Dokumen disimpan:', documentData);
+            console.log('Total file:', selectedFiles.length);
+        });
+
+        // Service Worker Registration untuk PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
